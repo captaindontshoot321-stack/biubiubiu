@@ -1,0 +1,75 @@
+# 装备系统设定
+
+basic_rules:
+  weapon_is_independent: 武器不属于装备系统，是独立系统
+  hero_slots: 5  # 头盔/胸甲/护腿/鞋子/饰品
+  mercenary_slots: 5  # 佣兵也有5个装备栏
+  mercenary_equipment_bind: 装备绑定在驻扎槽位上，非佣兵个体
+  mercenary_exotic_gem_disabled: 佣兵装备上的异种宝石套装词缀无效
+
+slot_main_stats:
+  helmet:
+    name: 头盔
+    main_stat: 生命值
+  chest:
+    name: 胸甲
+    main_stat: 防御力
+  pants:
+    name: 护腿
+    main_stat: 生命值
+  boots:
+    name: 鞋子
+    main_stat: 移动速度
+  accessory:
+    name: 饰品
+    main_stat: 攻击力
+
+sub_stat_pool:  # 专注百分比六维
+  attack_pct:
+    name: 攻击力%
+    range: 2%-10%
+  defense_pct:
+    name: 防御力%
+    range: 2%-10%
+  hp_pct:
+    name: 生命值%
+    range: 3%-12%
+  damage_reduction_pct:
+    name: 伤害减免%
+    range: 1%-6%
+  cd_reduction_pct:
+    name: CD缩减%
+    range: 2%-8%
+
+quality_tiers:
+  white:
+    color: 白色
+    sub_stats: 0
+  green:
+    color: 绿色
+    sub_stats: 0-1
+  blue:
+    color: 蓝色
+    sub_stats: 1
+  purple:
+    color: 紫色
+    sub_stats: 1-2
+  orange:
+    color: 橙色
+    sub_stats: 2
+
+gem_sockets:
+  probability:
+    0: 30%
+    1: 35%
+    2: 25%
+    3: 10%
+  shape_probability:
+    triangle: 25%
+    diamond: 25%
+    pentagon: 20%
+    hexagon: 20%
+    circle: 10%
+  max_exotic_per_equipment: 1
+  shape_matching_required: true
+  circle_is_universal: true

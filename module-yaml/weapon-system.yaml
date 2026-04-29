@@ -1,0 +1,173 @@
+# ============================================================
+# 武器系统设定
+# ============================================================
+
+basic_rules:
+  independence: 武器是独立系统，不属于装备
+  quality: 统一橙色品质
+  initial_star: 初版全部1星，后续投放高星
+  star_range: 1-10
+  star_equals_skill_level: true
+  shared_within_class: 同职业英雄共享武器和养成进度
+
+class_weapons:
+  warrior:
+    weapon_a:
+      id: sword_shield
+      name: 剑盾
+      skill: 劈砍技
+      description: 前方中扇形连续挥砍攻速中等每3下盾击眩晕
+    weapon_b:
+      id: greatsword
+      name: 大剑
+      skill: 重砸技
+      description: 前方小范围重击攻速慢高单体+小范围震地
+  mage:
+    weapon_a:
+      id: staff
+      name: 法杖
+      skill: 奥术弹
+      description: 追踪暗影弹命中小范围爆炸攻速中等
+    weapon_b:
+      id: tome
+      name: 法书
+      skill: 元素链
+      description: 穿透光束贯穿直线所有敌人攻速慢范围长
+  ranger:
+    weapon_a:
+      id: crossbow
+      name: 十字弩
+      skill: 连射
+      description: 高频单体箭矢攻速快单发伤害低
+    weapon_b:
+      id: longbow
+      name: 长弓
+      skill: 蓄力射
+      description: 自动蓄力穿透箭矢攻速慢高伤害穿透
+
+star_upgrade:
+  key_stars:
+    - 4
+    - 7
+    - 10  # 关键星级解锁普攻额外逻辑
+  non_key_stars_provide:  # 每把武器独立路线
+    - 攻击范围
+    - 攻击速度
+    - 怒气获取
+    - 移速
+    - 普攻目标数
+    - 弹体属性
+  cost_per_star:
+    star_1_to_2:
+      same_weapon: 1
+      star_stone: 20
+    star_2_to_3:
+      same_weapon: 1
+      star_stone: 40
+    star_3_to_4:
+      same_weapon: 1
+      star_stone: 80
+    star_4_to_5:
+      same_weapon: 2
+      star_stone: 120
+    star_5_to_6:
+      same_weapon: 2
+      star_stone: 180
+    star_6_to_7:
+      same_weapon: 2
+      star_stone: 260
+    star_7_to_8:
+      same_weapon: 3
+      star_stone: 360
+    star_8_to_9:
+      same_weapon: 3
+      star_stone: 500
+    star_9_to_10:
+      same_weapon: 3
+      star_stone: 700
+  star_stone_sources:
+    - 武器抽卡附赠
+    - 武器分解
+    - 副本奖励
+    - 商店兑换
+  disassemble_return:
+    star_1: 5
+    star_2: 15
+    star_3: 35
+    star_4_plus: 投入量50%返还
+
+refine_system:
+  quota_per_star: 10
+  total_max_quota: 100  # 10星×10次
+  affix_slots: 3  # 固定3条，不可解锁更多
+  per_refine_action:
+    consume_quota: 1
+    enhance_base_attack: true
+    randomize_unlocked_affixes: true
+  enhance_values:
+    star_1_3: +5
+    star_4_6: +8
+    star_7_9: +12
+    star_10: +15
+  lock_mechanic:
+    enabled: true
+    cost: 锁定符
+    locked_affixes_skip_randomize: true
+  max_star_unlimited: 满星100额度全满后可无限洗词缀但不再强化基础攻击力
+
+affix_pool:
+  attack_flat:
+    name: 攻击力+固定值
+    range: 10-100
+    quality_tiers:
+      white: 10-25
+      green: 26-45
+      blue: 46-65
+      purple: 66-85
+      orange: 86-100
+  crit_rate:
+    name: 暴击率
+    range: 1%-12%
+    quality_tiers:
+      white: 1-3%
+      green: 3.1-5%
+      blue: 5.1-7.5%
+      purple: 7.6-10%
+      orange: 10.1-12%
+  crit_damage:
+    name: 暴击伤害
+    range: 5%-35%
+    quality_tiers:
+      white: 5-10%
+      green: 11-17%
+      blue: 18-24%
+      purple: 25-30%
+      orange: 31-35%
+  skill_damage:
+    name: 技能伤害%
+    range: 3%-20%
+    quality_tiers:
+      white: 3-6%
+      green: 7-10%
+      blue: 11-14%
+      purple: 15-18%
+      orange: 19-20%
+  abnormal_trigger:
+    name: 异常触发率
+    range: 1%-8%
+    quality_tiers:
+      white: 1-2%
+      green: 2.1-3.5%
+      blue: 3.6-5%
+      purple: 5.1-6.5%
+      orange: 6.6-8%
+
+gacha:
+  single:
+    cost: 武器券×1或钻石×150
+  ten_pull:
+    cost: 武器券×10或钻石×1350
+    guarantee: 必出1把UP武器
+  pity:
+    count: 80
+    result: UP武器

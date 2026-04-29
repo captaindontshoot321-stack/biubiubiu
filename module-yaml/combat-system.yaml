@@ -1,0 +1,94 @@
+# ============================================================
+# 战斗核心系统设定
+# ============================================================
+
+battle_flow:
+  control: 左手虚拟摇杆移动，右侧怒气技能按钮
+  auto_attack: 自动攻击最近敌人
+  loop: 移动→普攻→经验球→升级3选1→怒气→大招→进度→BOSS→胜利
+
+rage_system:
+  max_value: 100
+  gain_per_normal_kill: 可配置
+  gain_per_elite_kill: 额外怒气
+  release: 手动释放
+  after_release: 清零重新积累
+  each_hero_unique_skill: true
+
+level_up_system:
+  pool_composition: 英雄专属40% + 公共60%
+  skill_types:
+    - 主动技能(自动释放有CD,可升至5级)
+    - 被动技能(永久叠加)
+  selection_count: 3选1
+
+progress_system:
+  display: 顶部进度条0-100%
+  normal_mob: +0.5%
+  elite_mob: +2%
+  elite_boss: +8%~10%
+  milestones:
+    25%: 精英BOSS1
+    50%: 精英BOSS2+怪物增强
+    75%: 精英BOSS3+再增强
+    100%: 最终BOSS
+
+spawn_system:
+  source: 地图边缘四面八方
+  direction: 向英雄移动
+  phases:
+    - time: 0-2min
+      count: 3-5
+      interval: 2s
+    - time: 2-5min
+      count: 5-10
+      interval: 1.5s
+    - time: 5min+
+      count: 10-15
+      interval: 1s
+  enemy_types:
+    - 普通小怪
+    - 强化怪
+    - 精英BOSS
+    - 最终BOSS
+
+abnormal_states:
+  types:
+    float:
+      name: 浮空
+      effect: 1秒硬直+起飞爆点+缓慢上浮抖动36px+空中轻摆+落地脉冲+明暗交替+受伤+20%
+      duration: 1.0s
+    knockback:
+      name: 击退
+      effect: 0.5秒硬直+沿受击方向快速位移72px+拖痕擦地+减速收尾停顿+高亮受击
+      distance: 72px
+      duration: 0.5s
+    knockdown:
+      name: 倒地
+      effect: 1.2秒硬直+原地重摔倒地冲击+明暗交替+受伤+10%+结束起身回弹
+      duration: 1.2s
+  boss_resistance:
+    trigger_reduction: 50%
+    duration_reduction: 50%
+  monster_contact_source:
+    config_table: Monster.xlsx
+    fields:
+      - contactAbnormalType
+      - contactAbnormalRate
+    rule: 怪物接触命中英雄时，按怪物配置独立判定异常；未配置则只造成普通接触伤害
+  monster_ranged_source:
+    config_table: Monster.xlsx
+    fields:
+      - rangedAttackRange
+      - rangedAttackCooldownMs
+      - rangedProjectileSpeed
+      - rangedAbnormalType
+      - rangedAbnormalRate
+    rule: 怪物配置远程字段后会在射程内定时发射敌方弹体；命中英雄后走统一受伤入口，并复用不朽、反伤与异常判定
+
+death_system:
+  on_death: 弹出复活选项
+  options:
+    - 看广告复活(每局1次)
+    - 消耗复活石
+    - 放弃结算

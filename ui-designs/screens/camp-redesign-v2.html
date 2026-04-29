@@ -1,0 +1,570 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>7T_King Camp UI Redesign v2</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a12;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Arial, sans-serif;
+    }
+    .phone {
+      width: 375px;
+      height: 667px;
+      background: #0d0d1a;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 0 4px #1a1a2e, 0 0 0 6px #1a1a2e, 0 16px 48px rgba(0,0,0,0.7);
+    }
+    .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 64px;
+      background: linear-gradient(180deg, rgba(8,8,20,0.92) 0%, rgba(8,8,20,0) 100%);
+      display: flex;
+      align-items: center;
+      padding: 12px 16px 0 16px;
+      z-index: 100;
+    }
+    .avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4a3f8a, #6b5bbf);
+      border: 2px solid rgba(180,160,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #fff;
+      margin-right: 8px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .avatar .level-badge {
+      position: absolute;
+      bottom: -4px; right: -4px;
+      width: 18px; height: 18px;
+      background: #e8a840;
+      border-radius: 50%;
+      font-size: 9px;
+      color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    .resource-row {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+      justify-content: center;
+    }
+    .res-item {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 4px 8px;
+    }
+    .res-icon {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .res-icon.stamina { background: #3a8f5c; }
+    .res-icon.gold { background: #b8860b; }
+    .res-icon.diamond { background: #4a90d9; }
+    .res-icon.faith { background: #7b5ea7; }
+    .res-value {
+      font-size: 12px;
+      color: rgba(255,255,255,0.92);
+      font-weight: 600;
+      white-space: nowrap;
+      min-width: 28px;
+    }
+    .settings-btn {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .settings-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .scene { position: absolute; top:0; left:0; right:0; bottom:0; pointer-events:none; }
+    .sky {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(180deg, #0a0a1e 0%, #121836 40%, #1a2540 70%, #1c2b3a 100%);
+    }
+    .mountains { position: absolute; top: 28%; left: 0; right: 0; height: 22%; }
+    .mountain-back { fill: #0f1a30; }
+    .mountain-mid { fill: #111e36; }
+    .mountain-front { fill: #132840; }
+    .distant-object {
+      position: absolute;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.3s, filter 0.3s;
+    }
+    .distant-object:hover { transform: scale(1.06); filter: brightness(1.3); }
+    .shrine-object { right: 28px; top: 24%; width: 48px; height: 64px; }
+    .shrine-body {
+      width: 36px; height: 52px;
+      background: linear-gradient(180deg, #3a3058, #2a2048);
+      margin: 0 auto;
+      border-radius: 6px 6px 2px 2px;
+      position: relative;
+      box-shadow: 0 0 16px rgba(120,100,200,0.15);
+      animation: shrineGlow 3s ease-in-out infinite;
+    }
+    @keyframes shrineGlow {
+      0%,100% { box-shadow: 0 0 12px rgba(120,100,200,0.12); }
+      50% { box-shadow: 0 0 20px rgba(140,120,220,0.25); }
+    }
+    .shrine-top {
+      width: 0; height: 0;
+      border-left: 22px solid transparent;
+      border-right: 22px solid transparent;
+      border-bottom: 14px solid #4a3f6a;
+      margin: 0 auto;
+    }
+    .codex-object { left: 28px; top: 22%; width: 36px; height: 62px; }
+    .codex-stone {
+      width: 32px; height: 56px;
+      background: linear-gradient(180deg, #2a2a38, #1a1a28);
+      margin: 0 auto;
+      border-radius: 4px 4px 0 0;
+      position: relative;
+      box-shadow: 0 0 12px rgba(100,140,180,0.1);
+      animation: codexPulse 4s ease-in-out infinite;
+    }
+    @keyframes codexPulse {
+      0%,100% { box-shadow: 0 0 10px rgba(100,140,180,0.08); }
+      50% { box-shadow: 0 0 18px rgba(100,140,180,0.2); }
+    }
+    .talent-object { left: 80px; top: 20%; width: 32px; height: 56px; }
+    .talent-brazier {
+      width: 28px; height: 44px;
+      background: linear-gradient(180deg, #382820, #281812);
+      margin: 0 auto;
+      border-radius: 14px 14px 4px 4px;
+      position: relative;
+    }
+    .talent-fire {
+      width: 14px; height: 14px;
+      background: radial-gradient(circle, #ff8833, #ff5511);
+      border-radius: 50%;
+      margin: 6px auto 0;
+      animation: fireFlicker 0.8s ease-in-out infinite alternate;
+    }
+    @keyframes fireFlicker {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      100% { transform: scale(1.15); opacity: 1; }
+    }
+    .hero-zone {
+      position: absolute;
+      left: 10%; right: 10%;
+      top: 26%; bottom: 28%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      cursor: grab;
+      z-index: 10;
+    }
+    .hero-zone:active { cursor: grabbing; }
+    .hero-silhouette {
+      width: 140px; height: 200px;
+      position: relative;
+      animation: heroBreathe 3s ease-in-out infinite;
+    }
+    @keyframes heroBreathe {
+      0%,100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.03) translateY(-4px); }
+    }
+    .hero-body {
+      width: 82px; height: 180px;
+      background: linear-gradient(180deg,
+        rgba(80,70,140,0.7) 0%,
+        rgba(60,50,110,0.85) 15%,
+        rgba(30,25,60,0.9) 50%,
+        rgba(20,18,40,0.95) 100%);
+      margin: 0 auto;
+      border-radius: 20px 20px 4px 4px;
+      position: relative;
+      box-shadow: 0 0 40px rgba(120,100,220,0.2), 0 0 80px rgba(80,60,180,0.08);
+    }
+    .hero-head {
+      width: 40px; height: 44px;
+      background: rgba(100,85,160,0.8);
+      border-radius: 50%;
+      margin: -10px auto 0;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-ground-shadow {
+      width: 100px; height: 16px;
+      background: radial-gradient(ellipse, rgba(0,0,0,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      margin: 8px auto 0;
+      animation: shadowPulse 3s ease-in-out infinite;
+    }
+    @keyframes shadowPulse {
+      0%,100% { transform: scaleX(1); opacity: 0.35; }
+      50% { transform: scaleX(1.1); opacity: 0.25; }
+    }
+    .campfire-zone {
+      position: absolute;
+      bottom: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .campfire-glow {
+      width: 160px; height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255,150,30,0.12) 0%, transparent 70%);
+      position: absolute;
+      top: -50px; left: -80px;
+      animation: fireGlow 2s ease-in-out infinite alternate;
+    }
+    @keyframes fireGlow {
+      0% { opacity: 0.6; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+    .campfire-wood {
+      width: 56px; height: 10px;
+      background: #3a2510;
+      border-radius: 3px;
+      margin: 0 auto;
+    }
+    .campfire-flame {
+      width: 24px; height: 28px;
+      background: radial-gradient(ellipse at 50% 30%, #ffcc44, #ff7722);
+      border-radius: 50% 50% 20% 20%;
+      margin: -20px auto 0;
+      animation: flameFlicker 0.4s ease-in-out infinite alternate;
+    }
+    @keyframes flameFlicker {
+      0% { transform: scale(1,0.9); }
+      50% { transform: scale(0.9,1.1); }
+      100% { transform: scale(1.05,0.85); }
+    }
+    .battle-btn-zone {
+      position: absolute;
+      bottom: 16%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      pointer-events: auto;
+    }
+    .battle-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .battle-btn:active { transform: scale(0.95); }
+    .battle-btn-main {
+      width: 200px; height: 54px;
+      background: linear-gradient(180deg, #e8a840 0%, #d4942b 30%, #c07a20 100%);
+      border-radius: 27px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #1a1200;
+      letter-spacing: 4px;
+      box-shadow: 0 4px 20px rgba(200,140,40,0.35), 0 0 40px rgba(200,140,40,0.1);
+      position: relative;
+    }
+    .battle-btn-main::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      border-radius: 29px;
+      border: 2px solid rgba(255,200,80,0.3);
+      animation: btnPulse 2s ease-in-out infinite;
+    }
+    @keyframes btnPulse {
+      0%,100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.04); }
+    }
+    .battle-btn-cost {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .battle-btn-cost .stamina-icon {
+      width: 14px; height: 14px;
+      background: #3a8f5c;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .bottom-nav {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 72px;
+      background: rgba(8,8,18,0.94);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 0 8px;
+      z-index: 100;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 10px;
+      transition: all 0.2s;
+      position: relative;
+      min-width: 44px;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.05); }
+    .nav-item.active .nav-label { color: #d4942b; }
+    .nav-icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .nav-icon.mercenary { background: rgba(80,140,180,0.3); }
+    .nav-icon.gacha {
+      background: linear-gradient(135deg, rgba(200,150,40,0.4), rgba(180,120,20,0.3));
+      border: 1.5px solid rgba(255,200,50,0.35);
+      animation: gachaHighlight 3s ease-in-out infinite;
+    }
+    @keyframes gachaHighlight {
+      0%,100% { border-color: rgba(255,200,50,0.3); }
+      50% { border-color: rgba(255,220,80,0.55); }
+    }
+    .nav-icon.backpack { background: rgba(120,100,160,0.3); }
+    .nav-icon.shop { background: rgba(60,120,80,0.3); }
+    .nav-icon.task { background: rgba(160,100,60,0.3); }
+    .nav-icon.more { background: rgba(255,255,255,0.08); }
+    .nav-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .red-dot {
+      position: absolute;
+      top: 2px; right: 2px;
+      width: 8px; height: 8px;
+      background: #ff4444;
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(255,60,60,0.6);
+      animation: dotPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.4); }
+    }
+    .annotations-toggle {
+      position: absolute;
+      top: 70px; right: 8px;
+      z-index: 200;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+    .annotation {
+      position: absolute;
+      font-size: 10px;
+      color: #ffcc44;
+      background: rgba(0,0,0,0.75);
+      padding: 2px 6px;
+      border-radius: 3px;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 150;
+      display: none;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .annotation.show { display: block; }
+    @media (max-width: 400px) { .phone { width: 100vw; height: 100vh; border-radius: 0; } }
+    @media (min-width: 768px) { .phone { width: 375px; height: 667px; } }
+  </style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="top-bar">
+    <div class="avatar">👤<span class="level-badge">12</span></div>
+    <div class="resource-row">
+      <div class="res-item"><span class="res-icon stamina">⚡</span><span class="res-value">128/150</span></div>
+      <div class="res-item"><span class="res-icon gold">🪙</span><span class="res-value">45.2K</span></div>
+      <div class="res-item"><span class="res-icon diamond">💎</span><span class="res-value">320</span></div>
+      <div class="res-item"><span class="res-icon faith">✦</span><span class="res-value">860</span></div>
+    </div>
+    <div class="settings-btn">⚙</div>
+  </div>
+  <div class="scene">
+    <div class="sky"></div>
+    <svg class="mountains" viewBox="0 0 375 160" preserveAspectRatio="none">
+      <polygon class="mountain-back" points="0,160 60,50 130,160"/>
+      <polygon class="mountain-back" points="90,160 190,30 300,160"/>
+      <polygon class="mountain-back" points="250,160 340,55 375,160"/>
+      <polygon class="mountain-mid" points="0,160 40,70 100,160"/>
+      <polygon class="mountain-mid" points="200,160 280,60 340,160"/>
+      <polygon class="mountain-front" points="140,160 220,80 310,160"/>
+    </svg>
+  </div>
+  <div class="distant-object shrine-object" title="神像 (信仰&觉醒入口)">
+    <div class="shrine-top"></div>
+    <div class="shrine-body"></div>
+  </div>
+  <div class="distant-object codex-object" title="图鉴 (收集总览)">
+    <div class="codex-stone"></div>
+  </div>
+  <div class="distant-object talent-object" title="天赋">
+    <div class="talent-brazier"><div class="talent-fire"></div></div>
+  </div>
+  <div class="hero-zone" id="heroZone" title="拖拽旋转英雄 | 点击互动">
+    <div class="hero-silhouette">
+      <div class="hero-head"></div>
+      <div class="hero-body"></div>
+      <div class="hero-ground-shadow"></div>
+    </div>
+  </div>
+  <div class="campfire-zone">
+    <div class="campfire-glow"></div>
+    <div class="campfire-flame"></div>
+    <div class="campfire-wood"></div>
+  </div>
+  <div class="battle-btn-zone">
+    <div class="battle-btn" id="battleBtn">
+      <div class="battle-btn-main">⚔ 出 征</div>
+      <div class="battle-btn-cost"><span class="stamina-icon"></span> 消耗体力 6</div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item active"><div class="nav-icon mercenary">🏕</div><span class="nav-label" style="color:#d4942b">佣兵</span></div>
+    <div class="nav-item"><div class="nav-icon gacha">🎴<div class="red-dot"></div></div><span class="nav-label">抽卡</span></div>
+    <div class="nav-item"><div class="nav-icon backpack">🎒<div class="red-dot"></div></div><span class="nav-label">背包</span></div>
+    <div class="nav-item"><div class="nav-icon shop">💰</div><span class="nav-label">商店</span></div>
+    <div class="nav-item"><div class="nav-icon task">📜</div><span class="nav-label">任务</span></div>
+    <div class="nav-item"><div class="nav-icon more">···</div><span class="nav-label">更多</span></div>
+  </div>
+  <div class="annotations-toggle" id="annotationsToggle" title="显示/隐藏标注">📝</div>
+  <div class="annotation" id="ann1" style="top:8px;left:4px">TOP BAR: 头像+等级+4核资源+设置</div>
+  <div class="annotation" id="ann2" style="top:28%;right:18px">远景神像 (觉醒/信仰入口)</div>
+  <div class="annotation" id="ann3" style="top:23%;left:4px">远景图鉴碑 (收集入口)</div>
+  <div class="annotation" id="ann4" style="top:21%;left:80px">天赋火盆</div>
+  <div class="annotation" id="ann5" style="top:48%;left:50%;transform:translateX(-50%)">英雄区 50%画面 (可拖拽旋转)</div>
+  <div class="annotation" id="ann6" style="bottom:31%;left:50%;transform:translateX(-50%)">篝火气氛光</div>
+  <div class="annotation" id="ann7" style="bottom:18%;left:50%;transform:translateX(-50%)">唯一CTA: 出战按钮</div>
+  <div class="annotation" id="ann8" style="bottom:10px;left:4px">底部5+1图标导航 (固定槽位)</div>
+</div>
+<script>
+const toggle=document.getElementById('annotationsToggle');
+const annotations=document.querySelectorAll('.annotation');
+let showAnnotations=false;
+toggle.addEventListener('click',()=>{
+  showAnnotations=!showAnnotations;
+  annotations.forEach(a=>a.classList.toggle('show',showAnnotations));
+  toggle.textContent=showAnnotations?'✕':'📝';
+});
+const heroZone=document.getElementById('heroZone');
+const heroSilhouette=heroZone.querySelector('.hero-silhouette');
+let isDragging=false,startX=0,currentRotation=0;
+heroZone.addEventListener('mousedown',e=>{
+  isDragging=true;startX=e.clientX;
+  heroSilhouette.style.animation='none';
+  heroZone.style.cursor='grabbing';
+});
+window.addEventListener('mousemove',e=>{
+  if(!isDragging)return;
+  const dx=e.clientX-startX;
+  currentRotation+=dx*0.3;
+  heroSilhouette.style.transform='rotateY('+currentRotation+'deg)';
+  startX=e.clientX;
+});
+window.addEventListener('mouseup',()=>{
+  if(isDragging){
+    isDragging=false;
+    heroSilhouette.style.animation='heroBreathe 3s ease-in-out infinite';
+    heroZone.style.cursor='grab';
+  }
+});
+heroZone.addEventListener('touchstart',e=>{
+  isDragging=true;startX=e.touches[0].clientX;
+  heroSilhouette.style.animation='none';
+});
+window.addEventListener('touchmove',e=>{
+  if(!isDragging)return;
+  const dx=e.touches[0].clientX-startX;
+  currentRotation+=dx*0.3;
+  heroSilhouette.style.transform='rotateY('+currentRotation+'deg)';
+  startX=e.touches[0].clientX;
+});
+window.addEventListener('touchend',()=>{
+  if(isDragging){
+    isDragging=false;
+    heroSilhouette.style.animation='heroBreathe 3s ease-in-out infinite';
+  }
+});
+document.getElementById('battleBtn').addEventListener('click',()=>{
+  const main=document.querySelector('.battle-btn-main');
+  main.textContent='⚔ 出征中...';
+  main.style.background='linear-gradient(180deg, #ffcc44 0%, #e8a840 30%, #c07a20 100%)';
+  setTimeout(()=>{
+    main.textContent='⚔ 出 征';
+    main.style.background='linear-gradient(180deg, #e8a840 0%, #d4942b 30%, #c07a20 100%)';
+  },1500);
+});
+document.querySelectorAll('.nav-item').forEach(item=>{
+  item.addEventListener('click',function(){
+    document.querySelectorAll('.nav-item').forEach(i=>{
+      i.classList.remove('active');
+      i.querySelector('.nav-label').style.color='';
+    });
+    this.classList.add('active');
+    this.querySelector('.nav-label').style.color='#d4942b';
+  });
+});
+</script>
+</body>
+</html>

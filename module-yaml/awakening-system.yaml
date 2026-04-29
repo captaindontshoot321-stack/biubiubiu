@@ -1,0 +1,54 @@
+# ============================================================
+# 觉醒系统设定
+# ============================================================
+
+hero_awakening:
+  branches_per_hero: 3
+  each_branch_provides:
+    - 觉醒被动
+    - 普攻增强(视觉+数值)
+    - 怒气技增强(视觉+数值)
+  visual_change: 保持原模型+皮肤颜色材质替换+特效叠加
+  branch_probabilities:
+    - 50%
+    - 35%
+    - 15%
+
+in_battle_awakening:
+  trigger: 角色升到局内等级10
+  display: 从3分支随机展示2个供选择
+  effect: 本局变身+获得觉醒效果
+  if_already_awakened_outside: 不弹选择直接触发该分支的神性觉醒卡获得超强神性技能
+
+outside_divine_awakening:
+  prerequisites:
+    - 觉醒羁绊已激活
+    - 神像信仰等级≥10
+  cost: 免费
+  cooldown: 1天
+  cooldown_clear: 消耗觉醒之心
+  result: 随机分配一个觉醒分支(按配置概率)
+  permanent: true
+  reroll: 等CD后可重新随机
+
+mercenary_awakening:
+  prerequisites:
+    - 佣兵★10
+    - 神像信仰等级≥10
+  branches: 2  # 统一2个分支
+  branch_probabilities:
+    A_attack: 60%
+    B_support: 40%
+  shared_cd_with_hero: true  # 共享1天CD
+  cost: 免费
+  cooldown_clear: 消耗觉醒之心
+  awakening_effects:
+    - 皮肤变化
+    - 全属性+30%
+    - 登场技增强
+    - AI普攻增强
+
+divine_skill:
+  trigger: 已场外觉醒的英雄进入战斗后局内等级达到10
+  effect: 触发该觉醒分支的神性觉醒卡获得超强神性技能
+  one_per_battle: true

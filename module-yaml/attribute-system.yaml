@@ -1,0 +1,45 @@
+# ==============================================================================
+# attribute-system.yaml - 全属性注册表设定
+# ==============================================================================
+
+purpose:
+  summary: 统一登记所有可投放属性的归属、展示和数值语义
+  runtime_usage:
+    - 用于属性展示格式化
+    - 用于校验属性归属是否符合六维分离原则
+    - 用于后续配表扩展时避免重复定义同名属性
+
+tables:
+  workbook: data_excel/Attribute.xlsx
+  sheets:
+    Attribute:
+      description: 属性元数据主表
+      key: id
+      fields:
+        id: 属性ID，全局唯一
+        name: 属性显示名
+        ownerModule: 唯一归属模块，如 weapon_star、equipment_sub、gem_stat
+        category: 属性类别，如 offense/defense/survival/utility/handling/mechanic
+        valueType: 数值语义，flat/percent/mechanic
+        displayUnit: 展示单位，百分比用 %，纯机制留空
+        precision: 展示保留小数位
+        isPercent: 是否按百分比展示
+        isCombatStat: 是否属于战斗面板统计项
+        description: 策划说明
+
+rules:
+  - 同一属性只能有一个 ownerModule
+  - 新增属性前必须先校对 stat-distribution.yaml，禁止跨模块抢占属性维度
+  - valueType=mechanic 的条目用于展示和归档，不直接参与常规数值叠加
+  - isPercent=true 的条目以小数存储，展示时乘 100
+
+current_owner_modules:
+  weapon_star: 攻击范围、攻速、怒气获取等手感项
+  weapon_refine: 固定攻击、暴击、暴伤、技能伤害、异常触发
+  equipment_sub: 攻防血百分比、伤害减免、冷却缩减
+  gem_stat: 固定攻防血、移速、经验、拾取、回复
+  set_affix: 分裂弹道等纯机制词缀展示项
+
+runtime:
+  registry: src/data/attribute-registry.ts
+  exports: src/data/tables/attribute-data.ts

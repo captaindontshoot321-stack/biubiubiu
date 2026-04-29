@@ -1,0 +1,40 @@
+# ============================================================
+# 羁绊系统设定
+# ============================================================
+
+structure:
+  format: A+B
+  condition_A: 拥有1个指定英雄
+  condition_B: 拥有1-2个指定佣兵且达到指定星级
+  activation: 拥有即激活
+
+bond_count_by_quality:
+  SR:
+    normal_bonds: 2
+    awakening_bond: 1
+    total: 3
+  SSR:
+    normal_bonds: 3
+    awakening_bond: 1
+    total: 4
+  UR:
+    normal_bonds: 4
+    awakening_bond: 1
+    total: 5
+
+effect_pool:  # 小幅综合加成
+  attack_pct:
+    range: 3%-8%
+  hp_pct:
+    range: 3%-8%
+  crit_rate:
+    range: 2%-5%
+  skill_damage_pct:
+    range: 3%-8%
+  rage_gain_pct:
+    range: 5%-10%
+
+awakening_bond:
+  extra_effect: 解锁觉醒前置条件
+  condition_B_threshold: 较高(通常★5)
+  design_intent: 中长期目标

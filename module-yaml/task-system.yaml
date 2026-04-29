@@ -1,0 +1,71 @@
+# ==============================================================================
+# task-system.yaml - 任务和成就表设定
+# ==============================================================================
+
+purpose:
+  summary: 用统一行为统计驱动主线任务和成就任务，奖励经 Item 表发放
+  runtime_usage:
+    - 营地 Task 面板展示
+    - 主线任务链推进
+    - 成就分类展示与领奖提示
+    - 行为埋点映射 clearDungeon/gachaPull/upgradeWeaponStar 等
+
+tables:
+  workbook: data_excel/Task.xlsx
+  sheets:
+    TaskMain:
+      description: 主线任务链
+      key: id
+      fields:
+        id: 任务ID
+        taskPost: 前置任务ID
+        behaviorType: 行为类型
+        targetCount: 目标数量
+        param1: 扩展参数1
+        param2: 扩展参数2
+        rewardItemIds: 奖励道具ID数组
+        rewardAmounts: 奖励数量数组
+        name: 名称
+        description: 描述
+        iconResourceId: 图标资源ID
+        jumpTarget: 跳转目标，如 battle/gacha/weapon/bag/shrine/mercenary
+        unlockCondition: 解锁条件
+    TaskAchievement:
+      description: 成就任务链
+      key: id
+      fields:
+        id: 成就ID
+        category: 分类，如 growth/combat/collection
+        taskPost: 前置成就ID
+        behaviorType: 行为类型
+        targetCount: 目标数量
+        param1: 扩展参数1
+        param2: 扩展参数2
+        rewardItemIds: 奖励道具ID数组
+        rewardAmounts: 奖励数量数组
+        name: 标题
+        description: 描述
+        iconResourceId: 图标资源ID
+        unlockCondition: 解锁条件
+
+behavior_types:
+  clearDungeon: 完成副本挑战
+  gachaPull: 完成抽卡或招募
+  upgradeWeaponStar: 完成武器升星
+  forgeGem: 完成宝石锻造
+  upgradeShrine: 提升神像等级
+  upgradeTent: 提升帐篷等级
+
+rules:
+  - 任务完成判定基于行为累计值，不在 UI 内单独计算
+  - rewardItemIds 与 rewardAmounts 必须按索引一一对应
+  - 主线任务只有前一条完成后才会显示为当前任务
+  - jumpTarget 只负责导航意图，不承诺一定直接打开子页
+  - 新增 behaviorType 时必须同时补触发埋点
+
+runtime:
+  system: src/systems/task/TaskSystem.ts
+  panel: src/ui/panels/TaskPanel.ts
+  exports:
+    - src/data/tables/task-main-data.ts
+    - src/data/tables/task-achievement-data.ts

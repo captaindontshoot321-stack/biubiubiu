@@ -1,0 +1,62 @@
+# ==============================================================================
+# drop-system.yaml - 通用掉落随机表设定
+# ==============================================================================
+
+purpose:
+  summary: 用统一掉落包和掉落组替代场景内硬编码奖励逻辑
+  runtime_usage:
+    - 副本章节+难度结算奖励
+    - 评分奖励附加包
+    - 后续活动、邮件、补偿、商店宝箱等可复用同一掉落语义
+
+tables:
+  workbook: data_excel/Drop.xlsx
+  sheets:
+    DropPack:
+      description: 掉落包条目表
+      key: id
+      fields:
+        id: 条目ID
+        packId: 掉落包ID，同包条目共享
+        packName: 掉落包显示名
+        rollType: single 或 multi，决定同包解析方式
+        targetType: item/group/equipment/gem
+        targetId: 目标ID，group 时对应掉落组，equipment/gem 可写 random
+        minTimes: 最小投放次数
+        maxTimes: 最大投放次数
+        weight: 权重，仅 single 或 group 抽取时使用
+        probability: 命中概率，0-1
+        noRepeat: 是否同包去重
+        description: 条目说明
+    DropGroup:
+      description: 道具掉落组明细
+      key: id
+      fields:
+        id: 条目ID
+        groupId: 掉落组ID
+        itemId: 道具ID
+        minCount: 最小数量
+        maxCount: 最大数量
+        weight: 权重
+        label: 备注
+
+target_types:
+  item: 直接发放 Item 表中的道具
+  group: 从 DropGroup 按权重抽取道具后再发放
+  equipment: 调用装备生成逻辑并进背包
+  gem: 调用宝石生成逻辑并进仓库
+
+rules:
+  - 章节基础奖励与评分奖励都必须通过掉落包配置，不在 BattleScene 内手写公式
+  - targetType=group 时，count 表示抽组次数，不是最终道具数量
+  - rollType=single 时，从命中条目中按 weight 只选 1 条
+  - weight 对 multi 直发条目无效，但保留字段保持结构统一
+  - 新增奖励类型前先扩 runtime 解析器，再补表和文档
+
+runtime:
+  resolver: src/systems/reward/RewardDropSystem.ts
+  exports:
+    - src/data/tables/drop-pack-data.ts
+    - src/data/tables/drop-group-data.ts
+  current_consumers:
+    - src/scenes/BattleScene.ts

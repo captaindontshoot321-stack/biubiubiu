@@ -1,0 +1,481 @@
+{
+  "schemaVersion": "1.0.0",
+  "purpose": "开发任务编排与状态文件；用于把需求拆成可执行步骤、按技能顺序推进，并在执行过程中持续更新状态。",
+  "location": {
+    "path": "harness.json",
+    "placement": "project-root",
+    "rationale": [
+      "与 AI-GUIDE.md、package.json 同级，进入仓库即可发现",
+      "不混入 docs/memory 的长期知识，也不混入 docs/adr 的决策记录",
+      "适合作为当前任务的唯一执行状态源"
+    ]
+  },
+  "rules": {
+    "taskDecomposition": "收到需求后必须先拆解为可执行步骤并写入 currentTask.steps。",
+    "skillDispatch": "步骤必须先走 7tk-project 建立上下文，再根据关键词命中和组合规则按领域技能顺序执行，不允许跳过 bootstrap。",
+    "stateManagement": "每个步骤只允许使用 pending/in_progress/completed/failed 四种状态。",
+    "failureHandling": "技能调用失败时先修正输入并重试；只有在仓库事实不足以继续时才升级为 blocked。",
+    "memoryLinkage": "默认读取 AI-GUIDE.md、docs/memory/project-memory.md、相关 ADR 和模块 YAML，避免重复询问上下文。",
+    "closedLoopDelivery": "只有当代码、文档、状态和验证都完成后，currentTask.status 才能变为 completed。",
+    "statDistributionGuard": "任何涉及属性数值的修改，必须先检查 module-yaml/stat-distribution.yaml 确认属性归属，违反六维分离原则的修改必须拒绝。",
+    "configTableFirst": "开发任何新系统时，必须先设计并创建对应的策划配置表（data_excel/*.xlsx），配表设计有疑问时先与用户确认方案，配表完成后接入导表流程，再开始编写系统代码。",
+    "exportPipeline": "策划配置表存放在 data_excel/，通过 scripts/export-tables.ts 导出到 src/data/tables/*.ts，运行时代码只读导出产物、不直接读 xlsx。",
+    "abResourceRule": "对于容易配置变化的资源，必须先在 data_excel/ABFileConfig.xlsx 中注册，再由系统配置表仅引用资源 id；当前强制走 AB 的分类包括 ABFileConfig_Skill（技能图标）、ABFileConfig_Item（道具图标）、ABFileConfig_Char（角色/怪物/佣兵资源）。UI Elements、Terrain 等稳定静态资源可直接引用，不必进入 AB。"
+  },
+  "statusModel": [
+    "pending",
+    "in_progress",
+    "completed",
+    "failed"
+  ],
+  "bootstrap": {
+    "readOrder": [
+      "AI-GUIDE.md",
+      "docs/memory/project-memory.md",
+      "docs/adr/README.md",
+      "docs/adr/0001-ai-context-bootstrap.md",
+      "module-yaml/stat-distribution.yaml"
+    ],
+    "sourceOfTruthPriority": [
+      "src/ (运行时代码，一旦存在以代码为准)",
+      "data_excel/*.xlsx (正式策划配置表)",
+      "module-yaml/*.yaml (系统设计规则)",
+      "docs/*.xlsx (设计阶段参考数据，不参与导表)",
+      "docs/adr/*.md (架构决策记录)",
+      "docs/memory/*.md (长期记忆)",
+      "AI-GUIDE.md (索引入口)",
+      "docs/game-design-document.md (设计案总文档，历史参考)"
+    ],
+    "skillsDirectory": ".github/skills"
+  },
+  "skillRegistry": [
+    {
+      "name": "7tk-project",
+      "useFor": "所有任务的上下文启动、入口定位、事实源确认和项目结构导航",
+      "phase": "bootstrap",
+      "skillFile": null,
+      "notes": "无独立 SKILL.md，bootstrap 逻辑内嵌于 harness.json"
+    },
+    {
+      "name": "7tk-combat",
+      "useFor": "战斗核心循环、副本流程、刷怪逻辑、怒气系统、3选1技能、异常状态、BOSS 机制",
+      "phase": "domain",
+      "skillFile": null,
+      "keywords": [
+        "combat", "战斗", "battle", "dungeon", "副本",
+        "怒气", "rage", "fury",
+        "刷怪", "spawn", "wave",
+        "BOSS", "boss",
+        "3选1", "技能选择", "skill pick",
+        "异常状态", "浮空", "击退", "倒地",
+        "伤害", "damage", "DPS",
+        "经验球", "升级", "level up",
+        "进度条", "progress"
+      ],
+      "relatedYaml": ["combat-system.yaml", "dungeon-system.yaml"],
+      "relatedData": ["skills-data.xlsx", "dungeons-data.xlsx"],
+      "codeLocation": "src/systems/combat/ + src/systems/dungeon/ + src/scenes/battle/"
+    },
+    {
+      "name": "7tk-hero",
+      "useFor": "英雄属性、觉醒系统（局内/场外/神性）、神像信仰、神侍效果叠加",
+      "phase": "domain",
+      "skillFile": null,
+      "keywords": [
+        "hero", "英雄",
+        "暗影剑士", "深渊法师", "血族猎人",
+        "觉醒", "awakening", "awaken",
+        "神像", "shrine", "信仰",
+        "神侍", "attendant",
+        "神性技能", "divine skill",
+        "觉醒分支", "觉醒被动",
+        "品质", "SR", "SSR", "UR"
+      ],
+      "relatedYaml": ["hero-system.yaml", "awakening-system.yaml", "shrine-system.yaml"],
+      "relatedData": ["heroes-data.xlsx"],
+      "codeLocation": "src/systems/hero/ + src/systems/awakening/ + src/systems/shrine/ + src/entities/hero/"
+    },
+    {
+      "name": "7tk-weapon",
+      "useFor": "武器升星、洗炼词缀、武器抽取、普攻等级、职业武器差异",
+      "phase": "domain",
+      "skillFile": null,
+      "keywords": [
+        "weapon", "武器",
+        "升星", "star", "starLevel",
+        "洗炼", "refine", "词缀", "affix",
+        "普攻", "normal attack", "auto attack",
+        "攻速", "attackSpeed",
+        "攻击范围", "attackRange"
+      ],
+      "relatedYaml": ["weapon-system.yaml"],
+      "relatedData": ["weapons-data.xlsx"],
+      "codeLocation": "src/systems/weapon/"
+    },
+    {
+      "name": "7tk-equipment",
+      "useFor": "装备5栏穿戴、主副属性、宝石镶嵌合成、异种宝石套装词缀、宝石孔概率",
+      "phase": "domain",
+      "skillFile": null,
+      "keywords": [
+        "equipment", "装备",
+        "宝石", "gem",
+        "镶嵌", "inlay", "socket",
+        "套装", "set bonus", "词缀",
+        "异种宝石", "异种",
+        "合成", "synthesis", "merge",
+        "主属性", "副属性",
+        "品质", "白绿蓝紫橙",
+        "装备栏", "slot"
+      ],
+      "relatedYaml": ["equipment-system.yaml", "gem-system.yaml"],
+      "relatedData": ["equipment-data.xlsx", "gems-data.xlsx"],
+      "codeLocation": "src/systems/equipment/ + src/systems/gem/"
+    },
+    {
+      "name": "7tk-mercenary",
+      "useFor": "佣兵驻扎、帐篷属性附加、佣兵登场与连锁、佣兵觉醒、佣兵装备",
+      "phase": "domain",
+      "skillFile": null,
+      "keywords": [
+        "mercenary", "佣兵",
+        "帐篷", "tent",
+        "驻扎", "stationed", "garrison",
+        "连锁", "chain", "连锁登场",
+        "登场技能", "intervention",
+        "佣兵觉醒",
+        "佣兵装备"
+      ],
+      "relatedYaml": ["mercenary-system.yaml"],
+      "relatedData": ["mercenaries-data.xlsx"],
+      "codeLocation": "src/systems/mercenary/ + src/entities/mercenary/"
+    },
+    {
+      "name": "7tk-bond",
+      "useFor": "英雄羁绊条件检测、效果应用、A+B 结构、收集奖励",
+      "phase": "domain",
+      "skillFile": null,
+      "keywords": [
+        "bond", "羁绊",
+        "收集", "collection",
+        "A+B", "条件", "condition"
+      ],
+      "relatedYaml": ["bond-system.yaml"],
+      "relatedData": ["bonds-data.xlsx"],
+      "codeLocation": "src/systems/bond/"
+    },
+    {
+      "name": "7tk-gacha",
+      "useFor": "4个抽卡池、体力系统、商业化设计、概率规则",
+      "phase": "domain",
+      "skillFile": null,
+      "keywords": [
+        "gacha", "抽卡",
+        "体力", "stamina",
+        "商业化", "monetization",
+        "概率", "probability", "pity",
+        "保底", "guarantee",
+        "卡池", "banner"
+      ],
+      "relatedYaml": ["gacha-system.yaml"],
+      "relatedData": [],
+      "codeLocation": "src/systems/gacha/"
+    },
+    {
+      "name": "7tk-ui-design",
+      "useFor": "跨战斗 HUD、营地面板、弹窗、Tips、导航与养成交互的信息架构、操作路径、风险控制、状态反馈和移动端布局决策",
+      "phase": "domain",
+      "skillFile": ".github/skills/7tk-ui-design/SKILL.md",
+      "keywords": [
+        "ui", "界面",
+        "hud", "HUD",
+        "panel", "面板",
+        "popup", "弹窗",
+        "tips", "tip",
+        "layout", "布局",
+        "navigation", "导航",
+        "交互", "信息架构",
+        "按钮", "入口"
+      ],
+      "relatedYaml": ["camp-ui.yaml"],
+      "relatedData": [],
+      "codeLocation": "src/ui/ + src/scenes/"
+    },
+    {
+      "name": "7tk-camp-ui",
+      "useFor": "营地主场景布局、底部主导航、功能入口组织和营地跳转",
+      "phase": "domain",
+      "skillFile": null,
+      "keywords": [
+        "camp", "营地",
+        "主界面", "main screen",
+        "主城", "主页",
+        "底部导航", "home"
+      ],
+      "relatedYaml": ["camp-ui.yaml"],
+      "relatedData": [],
+      "codeLocation": "src/scenes/camp/ + src/ui/"
+    },
+    {
+      "name": "7tk-stat",
+      "useFor": "数值投放规则、属性维度归属、六维分离校验、数值平衡",
+      "phase": "domain",
+      "skillFile": ".github/skills/7tk-stat/SKILL.md",
+      "keywords": [
+        "stat", "数值",
+        "投放", "distribution",
+        "平衡", "balance",
+        "六维", "属性维度",
+        "归属", "ownership"
+      ],
+      "relatedYaml": ["stat-distribution.yaml"],
+      "relatedData": ["所有数据表"],
+      "codeLocation": "跨系统"
+    },
+    {
+      "name": "7tk-config-table",
+      "useFor": "XLSX 数据表设计、字段规范、类型定义、导出链路、表格格式",
+      "phase": "domain",
+      "skillFile": ".github/skills/7tk-config-table/SKILL.md",
+      "keywords": [
+        "config table", "配表",
+        "Excel", "XLSX", "xlsx",
+        "导表", "export",
+        "字段", "field", "schema",
+        "sheet", "工作表",
+        "数据表", "data table"
+      ],
+      "relatedYaml": [],
+      "relatedData": ["所有 docs/*.xlsx"],
+      "codeLocation": "src/data/tables/"
+    }
+  ],
+  "autoRouting": {
+    "alwaysFirst": [
+      "7tk-project"
+    ],
+    "keywordMatchMode": "case-insensitive contains",
+    "singleSkillRoutes": [
+      {
+        "skill": "7tk-config-table",
+        "matchAny": ["config table", "配表", "Excel", "XLSX", "导表", "字段", "schema", "sheet", "数据表"],
+        "order": 10,
+        "reason": "涉及表结构或导出约束时最先处理，确保字段口径一致。"
+      },
+      {
+        "skill": "7tk-stat",
+        "matchAny": ["数值", "投放", "平衡", "六维", "属性维度", "归属"],
+        "order": 15,
+        "reason": "涉及数值分布时需先确认属性归属，再改具体系统。"
+      },
+      {
+        "skill": "7tk-weapon",
+        "matchAny": ["weapon", "武器", "升星", "洗炼", "词缀", "普攻", "攻速"],
+        "order": 20,
+        "reason": "武器系统独立于装备，需单独确认升星路线和词缀规则。"
+      },
+      {
+        "skill": "7tk-hero",
+        "matchAny": ["hero", "英雄", "觉醒", "神像", "神侍", "信仰", "神性"],
+        "order": 25,
+        "reason": "英雄+觉醒+神像是紧密耦合的三合一系统。"
+      },
+      {
+        "skill": "7tk-bond",
+        "matchAny": ["bond", "羁绊", "收集"],
+        "order": 30,
+        "reason": "羁绊依赖英雄和佣兵数据，需在它们之后处理。"
+      },
+      {
+        "skill": "7tk-mercenary",
+        "matchAny": ["mercenary", "佣兵", "帐篷", "驻扎", "连锁", "登场"],
+        "order": 35,
+        "reason": "佣兵系统涉及装备绑定和属性附加，需确认帐篷规则。"
+      },
+      {
+        "skill": "7tk-equipment",
+        "matchAny": ["equipment", "装备", "宝石", "gem", "镶嵌", "套装", "异种", "合成"],
+        "order": 40,
+        "reason": "装备和宝石系统紧密耦合，需一起处理。"
+      },
+      {
+        "skill": "7tk-combat",
+        "matchAny": ["combat", "战斗", "副本", "dungeon", "怒气", "刷怪", "BOSS", "3选1", "伤害", "异常状态"],
+        "order": 50,
+        "reason": "战斗是最下游的消费方，需要其他系统的属性和规则都确认后再处理。"
+      },
+      {
+        "skill": "7tk-gacha",
+        "matchAny": ["gacha", "抽卡", "体力", "卡池", "保底", "商业化"],
+        "order": 55,
+        "reason": "抽卡是独立的获取渠道系统。"
+      },
+      {
+        "skill": "7tk-ui-design",
+        "matchAny": ["ui", "界面", "HUD", "hud", "面板", "panel", "弹窗", "popup", "tips", "tip", "布局", "导航", "交互", "信息架构", "按钮"],
+        "order": 58,
+        "reason": "任何 UI 工作都应先完成交互和信息架构决策，再进入具体场景或系统实现。"
+      },
+      {
+        "skill": "7tk-camp-ui",
+        "matchAny": ["camp", "营地", "主界面", "主城", "主页", "底部导航"],
+        "order": 60,
+        "reason": "营地主界面是特定场景表现层，应在通用 UI 决策之后处理。"
+      }
+    ],
+    "compoundRoutes": [
+      {
+        "name": "camp-ui-design",
+        "matchAll": ["营地", "界面"],
+        "skills": ["7tk-ui-design", "7tk-camp-ui"],
+        "reason": "营地界面改动先做 UI 决策，再落到营地主场景结构。"
+      },
+      {
+        "name": "battle-ui-design",
+        "matchAll": ["战斗", "HUD"],
+        "skills": ["7tk-ui-design", "7tk-combat"],
+        "reason": "战斗界面改动先确认 HUD 和交互结构，再处理具体战斗系统联动。"
+      },
+      {
+        "name": "config-driven-system",
+        "matchAll": ["配表", "系统"],
+        "skills": ["7tk-config-table", "对应的领域 skill"],
+        "reason": "先确认表结构和字段口径，再改系统逻辑。"
+      },
+      {
+        "name": "stat-weapon",
+        "matchAll": ["数值", "武器"],
+        "skills": ["7tk-stat", "7tk-weapon"],
+        "reason": "先确认属性归属（升星 vs 洗炼），再改武器数值。"
+      },
+      {
+        "name": "stat-equipment-gem",
+        "matchAll": ["数值", "装备"],
+        "skills": ["7tk-stat", "7tk-equipment"],
+        "reason": "先确认属性归属（装备副属性 vs 宝石），再改装备或宝石数值。"
+      },
+      {
+        "name": "hero-awakening-combat",
+        "matchAll": ["觉醒", "战斗"],
+        "skills": ["7tk-hero", "7tk-combat"],
+        "reason": "先确认觉醒分支效果，再处理战斗中的觉醒触发。"
+      },
+      {
+        "name": "mercenary-equipment",
+        "matchAll": ["佣兵", "装备"],
+        "skills": ["7tk-mercenary", "7tk-equipment"],
+        "reason": "先确认佣兵驻扎槽位规则，再处理佣兵装备（注意异种宝石不生效）。"
+      },
+      {
+        "name": "mercenary-combat",
+        "matchAll": ["佣兵", "战斗"],
+        "skills": ["7tk-mercenary", "7tk-combat"],
+        "reason": "先确认佣兵登场和连锁规则，再处理战斗中的异常状态触发。"
+      },
+      {
+        "name": "hero-bond-mercenary",
+        "matchAll": ["羁绊", "英雄"],
+        "skills": ["7tk-hero", "7tk-bond", "7tk-mercenary"],
+        "reason": "羁绊是 A(英雄)+B(佣兵+星级) 结构，需要英雄和佣兵数据。"
+      },
+      {
+        "name": "full-battle-stack",
+        "matchAll": ["战斗", "装备", "武器"],
+        "skills": ["7tk-stat", "7tk-weapon", "7tk-equipment", "7tk-combat"],
+        "reason": "完整战斗数值链：先确认属性分布，再武器→装备→战斗结算。"
+      }
+    ],
+    "orderingRules": [
+      "总是先插入 7tk-project 作为 bootstrap。",
+      "若涉及数值属性变更，7tk-stat 必须排在具体系统 skill 之前。",
+      "若同时命中 config-table 与任何 domain skill，config-table 必须排在前面。",
+      "若同时命中 7tk-ui-design 与任何具体 UI/domain skill，7tk-ui-design 在前。",
+      "若同时命中 hero 与 mercenary，hero 在前，mercenary 在后。",
+      "若同时命中 equipment 与 combat，equipment 在前，combat 在后。",
+      "若同时命中 weapon 与 equipment，weapon 在前，equipment 在后。",
+      "camp-ui 必须排在 7tk-ui-design 之后（它是场景表现层）。",
+      "若存在重复 skill，去重后保留最靠前的一次。"
+    ],
+    "fallback": {
+      "skills": ["7tk-project"],
+      "reason": "需求关键词未命中时，先用项目技能完成上下文定位，再决定是否扩展映射。"
+    }
+  },
+  "workflow": {
+    "defaultPhases": [
+      {
+        "id": "bootstrap",
+        "goal": "读取索引、memory、ADR 与模块总览，建立事实源。",
+        "requiredSkills": ["7tk-project"]
+      },
+      {
+        "id": "plan",
+        "goal": "把需求拆解为步骤、依赖、验证项和涉及技能。",
+        "requiredSkills": ["7tk-project"]
+      },
+      {
+        "id": "execute",
+        "goal": "按依赖顺序调用领域技能完成代码或文档改动。",
+        "requiredSkills": ["domain-skills-by-step"]
+      },
+      {
+        "id": "validate",
+        "goal": "执行最小必要验证，确认行为与设计文档一致。",
+        "requiredSkills": ["7tk-project"]
+      },
+      {
+        "id": "sync",
+        "goal": "同步 ADR、memory、AI-GUIDE.md 等长期入口。",
+        "requiredSkills": ["7tk-project"]
+      },
+      {
+        "id": "close",
+        "goal": "更新状态、产物和下一步动作，形成闭环交付。",
+        "requiredSkills": ["7tk-project"]
+      }
+    ],
+    "dispatchPolicy": [
+      "先执行 bootstrap，再进入 plan；禁止直接跳到 execute。",
+      "若需求涉及多个领域，先按 autoRouting.compoundRoutes 命中组合规则；未命中时再按上游事实源到下游消费方排序。",
+      "排序默认为：config-table -> stat -> weapon/hero -> equipment/mercenary -> bond -> combat -> gacha -> ui-design -> camp-ui。",
+      "文档同步在代码事实确认后执行，顺序为 ADR -> module yaml -> memory。"
+    ],
+    "retryPolicy": {
+      "maxSkillRetries": 2,
+      "retryActions": [
+        "修正读取范围或目标文件",
+        "补读缺失的 ADR、module yaml 或 skill 文档",
+        "重新组织步骤依赖后再次执行"
+      ]
+    }
+  },
+  "currentTask": {
+    "id": "task-2026-04-15-phase4-polish",
+    "title": "Phase 4: 内容扩量与体验打磨",
+    "overview": "已完成 Phase 0~3 基础版闭环，并已补上佣兵营地 UI 整理与基础分包优化；当前进入内容扩量、体验收口和性能打磨阶段。",
+    "status": "in_progress",
+    "steps": [
+      { "id": "p1", "title": "核对当前 Phase 1 / Phase 2 实际完成度", "status": "completed" },
+      { "id": "p2", "title": "建立跨场景共享状态入口", "status": "completed" },
+      { "id": "p3", "title": "补齐 Bag / Gacha 正式面板与资源化配置", "status": "completed" },
+      { "id": "p4", "title": "接通章节解锁、难度缩放与通关评分奖励", "status": "completed" },
+      { "id": "p5", "title": "进入 Phase 3.1 帐篷系统开发", "status": "completed" },
+      { "id": "p6", "title": "接续 Phase 3.2 羁绊系统基础实现", "status": "completed" },
+      { "id": "p7", "title": "进入 Phase 3.3 武器洗炼系统基础实现", "status": "completed" },
+      { "id": "p8", "title": "进入 Phase 3.4 异种宝石与套装词缀基础实现", "status": "completed" },
+      { "id": "p9", "title": "进入 Phase 3.5 神像系统基础实现", "status": "completed" },
+      { "id": "p10", "title": "进入 Phase 3.6 觉醒系统基础实现", "status": "completed" },
+      { "id": "p11", "title": "进入 Phase 3.7 佣兵进阶基础实现", "status": "completed" },
+      { "id": "p12", "title": "整理佣兵营地 UI 与构建分包优化", "status": "completed" },
+      { "id": "p13", "title": "继续补全更多佣兵与觉醒内容", "status": "in_progress" }
+    ],
+    "nextAction": "继续做 Phase 4.2 起的扩量工作：补佣兵/英雄内容池，并接佣兵觉醒与场外永久觉醒。",
+    "updatedAt": "2026-04-15"
+  },
+  "completedTasks": [
+    { "id": "task-2026-04-13-harness-setup", "title": "建立 harness 架构", "status": "completed", "updatedAt": "2026-04-13" },
+    { "id": "task-2026-04-13-dev-plan", "title": "生成开发计划并检查环境", "status": "completed", "updatedAt": "2026-04-13" },
+    { "id": "task-2026-04-13-phase0", "title": "Phase 0: 项目骨架搭建", "status": "completed", "updatedAt": "2026-04-13" },
+    { "id": "task-2026-04-14-phase1", "title": "Phase 1: 核心战斗循环", "status": "completed", "updatedAt": "2026-04-14" }
+  ]
+}

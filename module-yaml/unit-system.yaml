@@ -1,0 +1,37 @@
+# ==============================================================================
+# unit-system.yaml - 角色资源管控表设定
+# ==============================================================================
+
+purpose:
+  summary: 统一登记英雄、佣兵、怪物的展示资源和基础身份信息
+  runtime_usage:
+    - 营地展示资源映射
+    - 怪物与角色 AB 资源索引
+    - 后续图鉴、编队、预览界面统一查表
+
+tables:
+  workbook: data_excel/Unit.xlsx
+  sheets:
+    Unit:
+      description: 单位资源注册表
+      key: id
+      fields:
+        id: 单位ID
+        name: 名称
+        unitType: hero/mercenary/enemy
+        quality: 品质或怪物层级
+        job: 职业，敌人可写 none
+        portraitResourceId: 头像资源ID
+        charResourceId: 站立/默认表现资源ID
+        runCharResourceId: 跑动资源ID，没有可留空
+        description: 说明
+
+rules:
+  - Unit 只管资源映射和展示身份，不承载成长数值
+  - 角色技能、属性、成长曲线仍分散在各自业务表中，不并入 Unit
+  - 新增角色资源时优先补 Unit 表，再接预加载和运行时引用
+  - charResourceId 和 runCharResourceId 必须与资源注册表命名保持一致
+
+runtime:
+  registry: src/data/unit-registry.ts
+  exports: src/data/tables/unit-data.ts

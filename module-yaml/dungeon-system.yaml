@@ -1,0 +1,88 @@
+# ==============================================================================
+# dungeon-system.yaml - 副本系统设定
+# ==============================================================================
+
+chapters:
+  - chapter_1:
+      name: 黑暗墓地
+      theme_enemies:
+        - 骷髅
+        - 僵尸
+      final_boss: 骨龙
+
+  - chapter_2:
+      name: 诅咒森林
+      theme_enemies:
+        - 树妖
+        - 狼人
+      final_boss: 远古树精
+
+  - chapter_3:
+      name: 废弃矿坑
+      theme_enemies:
+        - 地精
+        - 石像鬼
+      final_boss: 岩浆巨人
+
+  - chapter_4:
+      name: 血色城堡
+      theme_enemies:
+        - 吸血鬼
+        - 蝙蝠
+      final_boss: 血族领主
+
+  - chapter_5:
+      name: 深渊裂隙
+      theme_enemies:
+        - 恶魔
+        - 混沌兽
+      final_boss: 深渊魔王
+
+difficulty:
+  easy:
+    multiplier: 1.0
+    reward_multiplier: 1.0
+    unlock: 默认
+    stamina_cost: 5
+
+  normal:
+    multiplier: 1.5
+    reward_multiplier: 1.5
+    unlock: 通关简单
+    stamina_cost: 8
+
+  hard:
+    multiplier: 2.5
+    reward_multiplier: 2.5
+    unlock: 通关普通
+    stamina_cost: 10
+
+  hell:
+    multiplier: 4.0
+    reward_multiplier: 4.0
+    unlock: 通关困难
+    stamina_cost: 15
+
+fixed_map: true
+session_duration: 5-10分钟
+
+rating:
+  tiers:
+    - S
+    - A
+    - B
+    - C
+  criteria:
+    - 通关时间
+    - 剩余血量
+    - 击杀数
+
+rewards:
+  normal:
+    - 金币
+    - 装备(随机品质)
+    - 天赋点
+    - 英雄经验道具
+  first_clear:
+    - 钻石
+    - 特定道具

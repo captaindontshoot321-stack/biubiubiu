@@ -1,0 +1,126 @@
+[2m14:44:46[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mReferenceError[22m: Phaser is not defined
+[39m > new HeroEntity src/entities/hero/HeroEntity.ts:32:46
+    30 |  
+    31 |    /** 移动输入向量（由虚拟摇杆设置） */
+    32 |    public moveInput: Phaser.Math.Vector2 = new Phaser.Math.Vector2(0, 0);
+       |                                                ^
+    33 |  
+    34 |    /** 英雄所属职业（用于颜色） */
+ > BattleScene.create src/scenes/BattleScene.ts:112:16
+ > SceneManager.create node_modules/phaser/dist/phaser.esm.js:212779:25
+ > SceneManager.bootScene node_modules/phaser/dist/phaser.esm.js:212669:17
+ > SceneManager.start node_modules/phaser/dist/phaser.esm.js:213424:13
+ > SceneManager.processQueue node_modules/phaser/dist/phaser.esm.js:212470:27
+ > SceneManager.update node_modules/phaser/dist/phaser.esm.js:212714:13
+ > Game.step node_modules/phaser/dist/phaser.esm.js:18020:19
+ > TimeStep.step node_modules/phaser/dist/phaser.esm.js:19056:13
+ > step node_modules/phaser/dist/phaser.esm.js:32588:18
+
+[2m14:45:12[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mReferenceError[22m: Phaser is not defined
+[39m > new VirtualJoystick src/ui/components/VirtualJoystick.ts:21:55
+    19 |  
+    20 |  export class VirtualJoystick {
+    21 |    public readonly direction: Phaser.Math.Vector2 = new Phaser.Math.Vector2(0, 0);
+       |                                                         ^
+    22 |  
+    23 |    /** 摇杆是否正在被操作 */
+ > BattleScene.create src/scenes/BattleScene.ts:124:20
+ > SceneManager.create node_modules/phaser/dist/phaser.esm.js:212779:25
+ > SceneManager.bootScene node_modules/phaser/dist/phaser.esm.js:212669:17
+ > SceneManager.start node_modules/phaser/dist/phaser.esm.js:213424:13
+ > SceneManager.processQueue node_modules/phaser/dist/phaser.esm.js:212470:27
+ > SceneManager.update node_modules/phaser/dist/phaser.esm.js:212714:13
+ > Game.step node_modules/phaser/dist/phaser.esm.js:18020:19
+ > TimeStep.step node_modules/phaser/dist/phaser.esm.js:19056:13
+ > step node_modules/phaser/dist/phaser.esm.js:32588:18
+
+[2m14:45:18[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mReferenceError[22m: Phaser is not defined
+[39m > MeleeSwing.createTexture src/entities/projectile/MeleeSwing.ts:42:24
+    40 |      const g = scene.add.graphics();
+    41 |      g.fillStyle(0xffffff, 0.4);
+    42 |      g.slice(40, 40, 40, Phaser.Math.DegToRad(-60), Phaser.Math.DegToRad(60), false);
+       |                          ^
+    43 |      g.fillPath();
+    44 |      g.generateTexture(key, 80, 80);
+ > new MeleeSwing src/entities/projectile/MeleeSwing.ts:30:9
+ > BattleScene.create src/scenes/BattleScene.ts:156:16
+ > SceneManager.create node_modules/phaser/dist/phaser.esm.js:212779:25
+ > SceneManager.bootScene node_modules/phaser/dist/phaser.esm.js:212669:17
+ > SceneManager.start node_modules/phaser/dist/phaser.esm.js:213424:13
+ > SceneManager.processQueue node_modules/phaser/dist/phaser.esm.js:212470:27
+ > SceneManager.update node_modules/phaser/dist/phaser.esm.js:212714:13
+ > Game.step node_modules/phaser/dist/phaser.esm.js:18020:19
+ > TimeStep.step node_modules/phaser/dist/phaser.esm.js:19056:13
+
+[2m14:45:24[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mReferenceError[22m: Phaser is not defined
+[39m > MeleeSwing.createTexture src/entities/projectile/MeleeSwing.ts:42:24
+    40 |      const g = scene.add.graphics();
+    41 |      g.fillStyle(0xffffff, 0.4);
+    42 |      g.slice(40, 40, 40, Phaser.Math.DegToRad(-60), Phaser.Math.DegToRad(60), false);
+       |                          ^
+    43 |      g.fillPath();
+    44 |      g.generateTexture(key, 80, 80);
+ > new MeleeSwing src/entities/projectile/MeleeSwing.ts:30:9
+ > BattleScene.create src/scenes/BattleScene.ts:156:16
+ > SceneManager.create node_modules/phaser/dist/phaser.esm.js:212779:25
+ > SceneManager.bootScene node_modules/phaser/dist/phaser.esm.js:212669:17
+ > SceneManager.start node_modules/phaser/dist/phaser.esm.js:213424:13
+ > SceneManager.processQueue node_modules/phaser/dist/phaser.esm.js:212470:27
+ > SceneManager.update node_modules/phaser/dist/phaser.esm.js:212714:13
+ > Game.step node_modules/phaser/dist/phaser.esm.js:18020:19
+ > TimeStep.step node_modules/phaser/dist/phaser.esm.js:19056:13
+
+[2m14:45:29[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mReferenceError[22m: Phaser is not defined
+[39m > MeleeSwing.createTexture src/entities/projectile/MeleeSwing.ts:42:24
+    40 |      const g = scene.add.graphics();
+    41 |      g.fillStyle(0xffffff, 0.4);
+    42 |      g.slice(40, 40, 40, Phaser.Math.DegToRad(-60), Phaser.Math.DegToRad(60), false);
+       |                          ^
+    43 |      g.fillPath();
+    44 |      g.generateTexture(key, 80, 80);
+ > new MeleeSwing src/entities/projectile/MeleeSwing.ts:30:9
+ > BattleScene.create src/scenes/BattleScene.ts:156:16
+ > SceneManager.create node_modules/phaser/dist/phaser.esm.js:212779:25
+ > SceneManager.bootScene node_modules/phaser/dist/phaser.esm.js:212669:17
+ > SceneManager.start node_modules/phaser/dist/phaser.esm.js:213424:13
+ > SceneManager.processQueue node_modules/phaser/dist/phaser.esm.js:212470:27
+ > SceneManager.update node_modules/phaser/dist/phaser.esm.js:212714:13
+ > Game.step node_modules/phaser/dist/phaser.esm.js:18020:19
+ > TimeStep.step node_modules/phaser/dist/phaser.esm.js:19056:13
+
+[2m14:45:30[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mReferenceError[22m: Phaser is not defined
+[39m > BattleHUD.create src/ui/hud/BattleHUD.ts:88:10
+    86 |      this.rageButton = this.scene.add.graphics().setDepth(depth).setScrollFactor(0);
+    87 |      this.rageButton.setInteractive(
+    88 |        new Phaser.Geom.Circle(btnX + btnSize / 2, btnY + btnSize / 2, btnSize / 2),
+       |            ^
+    89 |        Phaser.Geom.Circle.Contains,
+    90 |      );
+ > new BattleHUD src/ui/hud/BattleHUD.ts:45:9
+ > BattleScene.create src/scenes/BattleScene.ts:199:15
+ > SceneManager.create node_modules/phaser/dist/phaser.esm.js:212779:25
+ > SceneManager.bootScene node_modules/phaser/dist/phaser.esm.js:212669:17
+ > SceneManager.start node_modules/phaser/dist/phaser.esm.js:213424:13
+ > SceneManager.processQueue node_modules/phaser/dist/phaser.esm.js:212470:27
+ > SceneManager.update node_modules/phaser/dist/phaser.esm.js:212714:13
+ > Game.step node_modules/phaser/dist/phaser.esm.js:18020:19
+ > TimeStep.step node_modules/phaser/dist/phaser.esm.js:19056:13
+
+[2m14:45:35[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mReferenceError[22m: Phaser is not defined
+[39m > BattleHUD.create src/ui/hud/BattleHUD.ts:88:10
+    86 |      this.rageButton = this.scene.add.graphics().setDepth(depth).setScrollFactor(0);
+    87 |      this.rageButton.setInteractive(
+    88 |        new Phaser.Geom.Circle(btnX + btnSize / 2, btnY + btnSize / 2, btnSize / 2),
+       |            ^
+    89 |        Phaser.Geom.Circle.Contains,
+    90 |      );
+ > new BattleHUD src/ui/hud/BattleHUD.ts:45:9
+ > BattleScene.create src/scenes/BattleScene.ts:199:15
+ > SceneManager.create node_modules/phaser/dist/phaser.esm.js:212779:25
+ > SceneManager.bootScene node_modules/phaser/dist/phaser.esm.js:212669:17
+ > SceneManager.start node_modules/phaser/dist/phaser.esm.js:213424:13
+ > SceneManager.processQueue node_modules/phaser/dist/phaser.esm.js:212470:27
+ > SceneManager.update node_modules/phaser/dist/phaser.esm.js:212714:13
+ > Game.step node_modules/phaser/dist/phaser.esm.js:18020:19
+ > TimeStep.step node_modules/phaser/dist/phaser.esm.js:19056:13
+

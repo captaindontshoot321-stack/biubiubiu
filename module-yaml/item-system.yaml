@@ -1,0 +1,51 @@
+# ==============================================================================
+# item-system.yaml - 通用道具表设定
+# ==============================================================================
+
+purpose:
+  summary: 定义全局可流通货币、券、材料、消耗品的统一配置结构
+  runtime_usage:
+    - 背包数量管理
+    - 商店售卖与价格默认值
+    - 任务奖励发放
+    - 副本掉落与成长材料流转
+
+tables:
+  workbook: data_excel/Item.xlsx
+  sheets:
+    Item:
+      description: 通用道具主表
+      key: id
+      fields:
+        id: 道具ID
+        name: 名称
+        category: 大类，如 currency/ticket/material/consumable
+        subCategory: 子类，用于更细的流转归档
+        quality: 品质
+        icon: 图标资源ID或临时 emoji
+        description: 描述
+        stackLimit: 堆叠上限，0 表示无限
+        dailyLimit: 每日限购或限获次数，0 表示不限
+        autoUse: 是否自动使用
+        priceItemId: 默认价格货币ID
+        priceAmount: 默认价格
+        useType: 使用逻辑，如 none/stamina
+        useParams: 使用参数数组，导表用分号拆分
+        unlockCondition: 解锁条件
+        sortOrder: 排序值
+
+categories:
+  currency: 金币、钻石等基础货币
+  ticket: 抽卡券、招募券
+  material: 升星、精炼、神像、羁绊、驻扎等成长材料
+  consumable: 可主动消耗触发效果的道具
+
+rules:
+  - 运行时代码只读导出产物，不直接读取 xlsx
+  - useParams 为空时写 empty，导出后应为 [] 而不是 null
+  - 默认价格只作为展示和缺省值，不代表所有入口都必须使用该价格
+  - 新增可交易材料时，优先复用现有 category/subCategory 架构，不要随意扩列
+
+runtime:
+  system: src/systems/item/ItemSystem.ts
+  exports: src/data/tables/item-data.ts

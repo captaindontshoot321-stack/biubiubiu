@@ -1,0 +1,67 @@
+# ==============================================================================
+# camp-ui.yaml - 营地UI布局设定
+# ==============================================================================
+
+scene_style: 暗黑废墟风固定场景
+interaction: 固定界面+按钮交互
+upgradeable: false
+
+hero_display:
+  position: 营地中央偏前
+  camera: 正面镜头略带仰角15度
+  rotation: 玩家可手指拖拽旋转英雄模型(仅英雄旋转场景不动)
+  idle_animation: 呼吸+微动(剑士拄剑/法师悬浮能量/猎人检查弩箭)
+  tap_interaction: 触发互动动作(招手/武器展示)
+  switch_animation: 淡入淡出/魔法特效切换
+  equipment_visual: 展示当前装备外观
+
+layout:
+  top_banner:
+    - 玩家头像+等级
+    - 玩家名字
+    - 体力显示
+    - 邮件入口
+    - 钻石数量
+    - 金币数量
+    - 信仰值
+    - 设置按钮
+
+  left_side:
+    - 天赋按钮
+
+  right_side:
+    - 神像按钮(含神侍入口)
+    - 图鉴按钮
+    - 预留扩展按钮位
+
+  center: 英雄3D模型展示(可旋转)
+
+  mid_bottom:
+    - 出战按钮
+
+  bottom_core_bar:
+    order:
+      - 佣兵
+      - 抽卡
+      - 背包
+      - 商店
+      - 任务
+      - 更多
+    current_runtime_note: 当前 MVP 运行时已按上述 6 个入口实现
+    gacha_highlight: 更大尺寸/金色边框/动态特效
+    gacha_tabs:
+      - 英雄召唤
+      - 武器锻造
+      - 佣兵招募
+      - 宝石活动(限时)
+    backpack_tabs:
+      - 装备管理
+      - 宝石管理
+      - 道具管理
+    more_panel:
+      - 切换武器
+      - 神像
+      - 觉醒
+      - 预留扩展入口
+
+  no_activity_banner: true  # 无活动横幅

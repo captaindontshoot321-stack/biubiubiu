@@ -1,0 +1,62 @@
+# ==============================================================================
+# shop-system.yaml - 通用商店表设定
+# ==============================================================================
+
+purpose:
+  summary: 用页签+货架组+商品池支持可刷新商店，而不是把商品写死在 UI 内
+  runtime_usage:
+    - 营地 Shop 面板展示
+    - 权重刷新货架
+    - 每日限购计数
+    - 按货币结算购买
+
+tables:
+  workbook: data_excel/Shop.xlsx
+  sheets:
+    ShopTab:
+      description: 商店页签定义
+      key: id
+      fields:
+        id: 页签ID
+        name: 名称
+        description: 描述
+        icon: 图标资源或临时 emoji
+        currencyIds: 顶部展示货币数组
+        shelfKeys: 该页签使用的货架组数组
+        refreshType: none/daily/manual
+        refreshCostItemId: 手动刷新消耗货币ID
+        refreshCostAmount: 手动刷新消耗数量
+        unlockCondition: 解锁条件
+    ShopGoods:
+      description: 商品池明细
+      key: id
+      fields:
+        id: 商品ID
+        groupId: 货架组ID
+        tabId: 所属页签
+        itemId: 售卖道具ID
+        itemCount: 道具数量
+        currencyItemId: 购买消耗货币
+        price: 原价或结算价
+        sale: 折扣百分比，用于 UI 展示
+        weight: 权重
+        dailyLimit: 每日限购
+        unlockCondition: 解锁条件
+
+refresh_rules:
+  shelf_model: 每个 shelfKey 只从对应商品池中抽出 1 个商品展示
+  manual_refresh: 仅 refreshType=manual 且配置了 refreshCostItemId 时扣费
+  daily_refresh: 当前实现保留为策略字段，刷新时机由上层状态系统接管
+
+rules:
+  - 商品展示位来自货架组抽样，不等于全量商品列表
+  - UI 折扣展示取 sale，实际扣费当前使用 price 字段
+  - currencyIds 只决定页签顶部展示哪些货币，不约束商品币种唯一性
+  - 日限购统计以 goodsId 为单位，不以 itemId 合并
+
+runtime:
+  system: src/systems/shop/ShopSystem.ts
+  panel: src/ui/panels/ShopPanel.ts
+  exports:
+    - src/data/tables/shop-tab-data.ts
+    - src/data/tables/shop-goods-data.ts

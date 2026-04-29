@@ -1,0 +1,234 @@
+# ============================================================
+# 佣兵系统设定
+# ============================================================
+
+basic_rules:
+  total_count: 18
+  quality_distribution:
+    R: 3个(初始★3)
+    SR: 6个(初始★4)
+    SSR: 9个(初始★5)
+  max_star: 10
+  deploy_limit: 3  # 最多3个驻扎
+  preset_limit: 5  # 最多5套方案
+
+mercenary_list:
+  R品质_初始3星:
+    wind_runner:
+      name: 风行者
+      class_limit: 无限制
+      grant_abnormal: 浮空8%
+      trigger_condition: 浮空
+      base_cd: 60s
+      rage_skill: 旋风斩-原地旋转攻击周围
+    hound_master:
+      name: 猎犬师
+      class_limit: 无限制
+      grant_abnormal: 倒地6%
+      trigger_condition: 倒地
+      base_cd: 65s
+      rage_skill: 猎犬突袭-召唤猎犬群冲锋
+    stone_thrower:
+      name: 投石手
+      class_limit: 无限制
+      grant_abnormal: 击退7%
+      trigger_condition: 击退
+      base_cd: 60s
+      rage_skill: 巨石轰炸-投掷巨石砸向目标群
+
+  SR品质_初始4星:
+    iron_shield:
+      name: 铁盾兵
+      class_limit: 仅战士
+      grant_abnormal: 击退12%
+      trigger_condition: 击退
+      base_cd: 70s
+      rage_skill: 盾墙冲锋-向前冲撞范围击退
+    frost_archer:
+      name: 寒冰射手
+      class_limit: 仅射手
+      grant_abnormal: 浮空10%
+      trigger_condition: 浮空
+      base_cd: 75s
+      rage_skill: 冰封箭雨-范围冰箭减速伤害
+    shadow_assassin:
+      name: 暗影刺客
+      class_limit: 无限制
+      grant_abnormal: 倒地10%
+      trigger_condition: 倒地
+      base_cd: 70s
+      rage_skill: 暗杀突袭-瞬移到最低血敌人背后
+    warhammer_knight:
+      name: 重锤骑士
+      class_limit: 仅战士
+      grant_abnormal: 击退11%
+      trigger_condition: 倒地
+      base_cd: 75s
+      rage_skill: 震地锤击-大范围倒地伤害
+    elf_archer:
+      name: 精灵弓手
+      class_limit: 仅射手
+      grant_abnormal: 击退9%
+      trigger_condition: 击退
+      base_cd: 70s
+      rage_skill: 穿透箭雨-直线穿透弹幕
+    thunder_mage:
+      name: 雷霆法师
+      class_limit: 仅法师
+      grant_abnormal: 击退10%
+      trigger_condition: 击退
+      base_cd: 70s
+      rage_skill: 连锁雷电-弹射5目标闪电链
+
+  SSR品质_初始5星:
+    brute_giant:
+      name: 蛮力巨人
+      class_limit: 仅战士
+      grant_abnormal: 倒地15%
+      trigger_condition: 倒地
+      base_cd: 85s
+      rage_skill: 大地震击-跳砍大范围倒地
+    flame_herald:
+      name: 炎魔使者
+      class_limit: 仅法师
+      grant_abnormal: 浮空12%
+      trigger_condition: 浮空
+      base_cd: 80s
+      rage_skill: 烈焰风暴-范围持续火焰
+    holy_priest:
+      name: 圣光牧师
+      class_limit: 无限制
+      grant_abnormal: 浮空10%
+      trigger_condition: 浮空
+      base_cd: 90s
+      rage_skill: 神圣光辉-范围治疗+敌人浮空
+    wolf_rider:
+      name: 狂暴狼骑
+      class_limit: 无限制
+      grant_abnormal: 击退13%
+      trigger_condition: 击退
+      base_cd: 80s
+      rage_skill: 狼骑冲锋-高速穿越击退一线
+    poison_mage:
+      name: 毒雾术士
+      class_limit: 仅法师
+      grant_abnormal: 倒地11%
+      trigger_condition: 倒地
+      base_cd: 85s
+      rage_skill: 剧毒沼泽-大范围DOT减速
+    eagle_hunter:
+      name: 鹰眼猎手
+      class_limit: 仅射手
+      grant_abnormal: 浮空11%
+      trigger_condition: 浮空
+      base_cd: 80s
+      rage_skill: 致命狙击-对最低血目标超高伤害
+    undead_knight:
+      name: 亡灵骑士
+      class_limit: 仅战士
+      grant_abnormal: 倒地14%
+      trigger_condition: 击退
+      base_cd: 85s
+      rage_skill: 亡灵冲锋-骑马冲锋+召唤亡灵
+    shadow_mage:
+      name: 暗影法师
+      class_limit: 仅法师
+      grant_abnormal: 浮空13%
+      trigger_condition: 倒地
+      base_cd: 85s
+      rage_skill: 暗影牢笼-困住区域内所有敌人
+    blood_slayer:
+      name: 血刃杀手
+      class_limit: 仅射手
+      grant_abnormal: 倒地12%
+      trigger_condition: 浮空
+      base_cd: 80s
+      rage_skill: 致命飞刃-全方向飞刃弹射
+
+star_upgrade:
+  cost_table:
+    to_4:
+      same_card: 0
+      feed_card: 2×任意R
+      resource: 金币
+      effect: 属性+10%
+    to_5:
+      same_card: 1
+      feed_card: 3×任意
+      resource: 金币
+      effect: 属性+15%+CD-5秒
+    to_6:
+      same_card: 1
+      feed_card: 4×任意
+      resource: 金币+材料
+      effect: 属性+20%+CD-10秒
+    to_7:
+      same_card: 2
+      feed_card: 5×任意
+      resource: 金币+材料
+      effect: 解锁额外登场攻击技+持续+3秒
+      is_key: true
+    to_8:
+      same_card: 2
+      feed_card: 6×任意
+      resource: 金币+高级材料
+      effect: 属性+25%+CD-5秒
+    to_9:
+      same_card: 3
+      feed_card: 8×任意
+      resource: 金币+高级材料
+      effect: 属性+30%+持续+3秒+CD-10秒
+    to_10:
+      same_card: 3
+      feed_card: 10×任意
+      resource: 金币+传说材料
+      effect: 属性+35%+持续+5秒+解锁觉醒资格
+      is_key: true
+  extra_attack_skill_at_7: AI普攻阶段每5秒释放一次小型技能(每佣兵独立设计)
+
+tent_system:
+  function: 将3驻扎佣兵属性按帐篷百分比附加给英雄
+  level_range: Lv1-Lv20
+  ratio:
+    Lv1: 5%
+    Lv2-5: 6-9%(+1%每级)
+    Lv6-10: 10-14%
+    Lv11-15: 15-19%
+    Lv16-20: 20-24%
+  upgrade_cost: 金币+训练券(等级越高材料越稀有)
+  applies_to:
+    - 攻击力
+    - 生命值
+    - 防御力
+
+deploy_equipment:
+  bind_to: 驻扎槽位(非佣兵个体)
+  slots_per_position: 5  # 头盔/胸甲/护腿/鞋子/饰品
+  on_switch_mercenary: 装备保持不变
+  preset_saves:
+    include:
+      - 佣兵选择
+      - 装备配置
+    max: 5
+  exotic_gem_on_mercenary: 套装词缀无效
+
+chain_deploy:
+  enabled: true
+  rule: 佣兵登场技能触发异常→可触发另一待命佣兵连锁登场
+  target_priority: 优先选择触发异常的目标单位
+  limit: 同一连锁每佣兵最多1次
+  no_chain_cap: true
+  perfect_chain: 3佣兵全连锁触发完美连锁特效
+  visual: 短暂慢镜头0.2秒每次+CHAIN数字
+
+gacha:
+  pool: 独立佣兵招募池
+  single:
+    cost: 佣兵招募券×1或金币×10000
+  ten_pull:
+    cost: 佣兵招募券×10或金币×90000
+    guarantee: 必出SR以上×1
+  rates:
+    R: 75%
+    SR: 20%
+    SSR: 5%

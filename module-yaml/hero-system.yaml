@@ -1,0 +1,74 @@
+# 英雄系统设定
+
+basic_rules:
+  initial_count: 3
+  classes:
+    - 战士
+    - 法师
+    - 射手
+  quality_tiers:
+    SR:
+      color: 紫色
+      base_multiplier: 1.0x
+    SSR:
+      color: 橙色
+      base_multiplier: 1.15x
+    UR:
+      color: 红色
+      base_multiplier: 1.3x
+  initial_release: 只投放SR和SSR
+  acquisition: 英雄抽卡池获得卡片激活+部分关卡解锁
+  duplicate_to_faith:
+    SR: 10
+    SSR: 50
+    UR: 200
+
+heroes:
+  shadow_blade:
+    name: 暗影剑士
+    class: 战士
+    quality: SR
+    positioning: 近战/爆发
+    rage_skill:
+      name: 剑气风暴
+      description: 以自身为中心释放高速旋转斩持续3秒大范围伤害
+    unlock: 初始英雄
+  abyss_mage:
+    name: 深渊法师
+    class: 法师
+    quality: SR
+    positioning: 远程/AOE
+    rage_skill:
+      name: 陨石天降
+      description: 屏幕内随机召唤8颗陨石轰炸每颗范围伤害
+    unlock: 通关第1章
+  blood_hunter:
+    name: 血族猎人
+    class: 射手
+    quality: SR
+    positioning: 远程/高攻速
+    rage_skill:
+      name: 血之箭雨
+      description: 向天空射出箭雨全屏覆盖2秒附带吸血
+    unlock: 通关第2章
+
+growth_systems:
+  level:
+    resource: 经验道具
+    effect: 提升基础属性
+  star_breakthrough:
+    resource: 英雄碎片
+    effect: 突破星级解锁新被动
+  skill_upgrade:
+    resource: 技能书
+    effect: 提升怒气大招等级
+
+hero_gacha:
+  single:
+    cost: 英雄召唤券×1或钻石×200
+  ten_pull:
+    cost: 英雄召唤券×10或钻石×1800
+    guarantee: 必出1个SR以上
+  pity:
+    SR_pity: 60抽保底SSR
+    UR_pity: 180抽保底UR

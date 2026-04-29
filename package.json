@@ -1,0 +1,31 @@
+{
+  "name": "7t-king",
+  "version": "0.1.0",
+  "description": "7T King - Vampire Survivors-like 2D MVP Prototype",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "export": "tsx scripts/export-tables.ts",
+    "gen:item": "tsx scripts/gen-item-xlsx.ts",
+    "gen:foundation": "tsx scripts/gen-foundation-xlsx.ts"
+  },
+  "keywords": [
+    "phaser",
+    "game",
+    "survivor-like"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "phaser": "^4.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.8"
+  }
+}

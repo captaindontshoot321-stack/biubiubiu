@@ -1,0 +1,88 @@
+# ==============================================================================
+# gacha-system.yaml - 抽卡系统设定
+# ==============================================================================
+
+pools:
+  hero_pool:
+    name: 英雄召唤
+    single:
+      cost: 英雄召唤券×1或钻石×200
+    ten_pull:
+      cost: 英雄召唤券×10或钻石×1800
+      guarantee: 必出1个SR以上
+    rates:
+      SR: "80%"
+      SSR: "17%"
+      UR: "3%"
+    pity:
+      SSR: 60抽保底
+      UR: 180抽保底
+    duplicate: 转化为信仰值(SR=10,SSR=50,UR=200)
+
+  weapon_pool:
+    name: 武器锻造
+    single:
+      cost: 武器券×1或钻石×150
+    ten_pull:
+      cost: 武器券×10或钻石×1350
+      guarantee: 必出1把UP武器
+    pity:
+      count: 80
+      result: UP武器
+    bonus: 每次抽卡附赠升星石
+    disassemble: 不要的武器可分解为升星石
+
+  mercenary_pool:
+    name: 佣兵招募
+    single:
+      cost: 佣兵招募券×1或金币×10000
+    ten_pull:
+      cost: 佣兵招募券×10或金币×90000
+      guarantee: 必出SR以上×1
+    rates:
+      R: "75%"
+      SR: "20%"
+      SSR: "5%"
+    note: 佣兵可用金币抽取降低付费门槛
+
+  gem_pool:
+    name: 宝石活动(限时)
+    availability: 定期开放限时活动
+    note: 活动期间在抽卡界面出现第4个Tab
+
+stamina_system:
+  max: 100
+  cost_per_dungeon:
+    easy: 5
+    normal: 8
+    hard: 10
+    hell: 15
+  natural_regen: 每5分钟恢复1点(日恢复288)
+  daily_free: 50×2次
+  ad_bonus: 20×3次/天
+  diamond_purchase: 50钻石=60体力(不限次)
+  overflow: 领取购买可超上限但超出不自然恢复
+  design_target: 普通玩家每天30-40局无压力
+
+monetization:
+  diamond_packs:
+    - 6
+    - 30
+    - 68
+    - 128
+    - 328
+    - 648
+  monthly_card: 每日领取钻石+体力持续30天
+  limited_packs:
+    - 首充礼包
+    - 成长礼包
+    - 限时折扣包
+  ad_monetization:
+    - 复活广告(每局1次)
+    - 双倍奖励广告
+    - 免费体力广告
+    - 免费抽卡广告
+  initial_version_excluded:
+    - 赛季系统
+    - 战令通行证
+    - 排行榜

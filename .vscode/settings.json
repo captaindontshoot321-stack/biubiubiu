@@ -1,0 +1,10 @@
+{
+      // 👇 只改这一行！填入你的 sk- 开头的API Key
+  "deepseek-copilot.apiKey": "sk-e9fb72609faf46f59d97aa8f376d85ff",
+  "deepseek-copilot.model": "deepseek-v4-pro",
+
+  // 👇 这两行是强制注入Api Base，插件隐藏的配置
+  "deepseek-copilot.apiBase": "https://api.deepseek.com/v1",
+  "HTTP_PROXY": "",
+  "git.ignoreLimitWarning": true,
+}

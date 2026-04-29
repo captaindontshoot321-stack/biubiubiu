@@ -1,0 +1,171 @@
+# 宝石系统设定
+
+shapes:
+  triangle:
+    symbol: △
+    match: 只能镶嵌三角孔
+  diamond:
+    symbol: ◇
+    match: 只能镶嵌四角孔
+  pentagon:
+    symbol: ☆
+    match: 只能镶嵌五角孔
+  hexagon:
+    symbol: ⬡
+    match: 只能镶嵌六角孔
+  circle:
+    symbol: ○
+    match: 万能可镶嵌任意孔
+    min_quality: 精良(蓝)
+
+quality_tiers:
+  rough:
+    name: 粗糙
+    color: 白色
+    multiplier: 1.0x
+  common:
+    name: 普通
+    color: 绿色
+    multiplier: 1.5x
+  fine:
+    name: 精良
+    color: 蓝色
+    multiplier: 2.2x
+  excellent:
+    name: 优秀
+    color: 紫色
+    multiplier: 3.0x
+  perfect:
+    name: 完美
+    color: 橙色
+    multiplier: 4.0x
+  legendary:
+    name: 传说
+    color: 红色
+    multiplier: 5.5x
+
+gem_varieties:
+  triangle_attack:
+    flame_stone:
+      name: 烈焰石
+      stat: 攻击力+固定值
+    sharp_stone:
+      name: 锋锐石
+      stat: 异常触发率+%
+    destruction_stone:
+      name: 毁灭石
+      stat: 对BOSS伤害+%
+  diamond_defense:
+    rock_stone:
+      name: 磐石
+      stat: 防御力+固定值
+    life_stone:
+      name: 生命石
+      stat: 生命值+固定值
+    tenacity_stone:
+      name: 坚韧石
+      stat: 格挡率+%
+  pentagon_utility:
+    wind_stone:
+      name: 疾风石
+      stat: 移动速度+固定值
+    spirit_stone:
+      name: 聚灵石
+      stat: 经验获取+%
+    gravity_stone:
+      name: 引力石
+      stat: 拾取范围+固定值
+    spring_stone:
+      name: 回春石
+      stat: 生命恢复+X/秒
+  hexagon_abnormal:
+    float_stone:
+      name: 浮空石
+      stat: 浮空触发率+%
+    knockback_stone:
+      name: 击退石
+      stat: 击退触发率+%
+    quake_stone:
+      name: 震地石
+      stat: 倒地触发率+%
+  circle_universal:
+    includes_all_varieties: true
+    random_on_acquire: true
+
+synthesis:
+  rule: 3个完全相同宝石(同形状+同品种+同品质)合成1个+1品质
+  max_quality: 传说(红)无法继续合成
+
+exotic_gems:
+  mutation_chance:
+    rough: 0.5%
+    common: 1%
+    fine: 2%
+    excellent: 3%
+    perfect: 5%
+    legendary: 8%
+  retains_shape_and_quality: true
+  replaces_stat_with_set_affix: true
+  set_affix_level_by_quality:
+    rough: Lv1
+    common: Lv2
+    fine: Lv3
+    excellent: Lv4
+    perfect: Lv5
+    legendary: Lv6
+  max_exotic_per_equipment: 1
+  stacking_rule: 相同套装词缀等级相加
+  conflict_rule: 多种不同套装词缀时等级最高的1种生效
+  mercenary_equipment_disabled: true
+
+set_affixes:  # 纯机制效果，不做数值属性
+  berserker:
+    name: 狂战者
+    effects:
+      Lv2: 普攻第5击附带冲击波
+      Lv5: 冲击波范围翻倍+击退
+      Lv8: 冲击波每第3击触发
+      Lv12: 冲击波附带1秒眩晕
+  immortal:
+    name: 不朽者
+    effects:
+      Lv2: 致命伤免死1次(每局1次)
+      Lv5: 免死后回30%血
+      Lv8: 免死+1次(共2次)
+      Lv12: 免死后3秒无敌
+  windwalker:
+    name: 风行者
+    effects:
+      Lv2: 移动留伤害轨迹(10%攻)
+      Lv5: 轨迹减速30%
+      Lv8: 轨迹伤害25%攻
+      Lv12: 轨迹翻倍+灼烧
+  reaper:
+    name: 收割者
+    effects:
+      Lv2: 大招击杀刷新20%怒气
+      Lv5: 刷新35%
+      Lv8: 大招击杀全屏爆炸
+      Lv12: 刷新50%+爆炸翻倍
+  reflector:
+    name: 反噬者
+    effects:
+      Lv2: 受伤15%概率反弹50%
+      Lv5: 反弹25%
+      Lv8: 反弹生成护盾
+      Lv12: 护盾破裂爆炸
+  splitter:
+    name: 裂魂者
+    effects:
+      Lv2: 击杀20%分裂为2弱敌
+      Lv5: 分裂30%
+      Lv8: 分裂敌爆炸
+      Lv12: 分裂50%+二次分裂
+
+acquisition:
+  sources:
+    - 副本掉落
+    - 限时宝石活动抽卡
+    - 商店
+    - 合成
+    - 成就奖励
